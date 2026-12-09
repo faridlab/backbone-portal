@@ -1,20 +1,28 @@
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
-use sqlx::FromRow;
 use uuid::Uuid;
 
-use super::PortalUserStatus;
 use super::AuditMetadata;
+use super::PortalUserStatus;
 
-/// Strongly-typed ID for PortalUser
+/// Strongly-typed ID for `PortalUser`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(transparent)]
 pub struct PortalUserId(pub Uuid);
 
 impl PortalUserId {
-    pub fn new(id: Uuid) -> Self { Self(id) }
-    pub fn generate() -> Self { Self(Uuid::new_v4()) }
-    pub fn into_inner(self) -> Uuid { self.0 }
+    #[must_use]
+    pub fn new(id: Uuid) -> Self {
+        Self(id)
+    }
+    #[must_use]
+    pub fn generate() -> Self {
+        Self(Uuid::new_v4())
+    }
+    #[must_use]
+    pub fn into_inner(self) -> Uuid {
+        self.0
+    }
 }
 
 impl std::fmt::Display for PortalUserId {
@@ -31,23 +39,31 @@ impl std::str::FromStr for PortalUserId {
 }
 
 impl From<Uuid> for PortalUserId {
-    fn from(id: Uuid) -> Self { Self(id) }
+    fn from(id: Uuid) -> Self {
+        Self(id)
+    }
 }
 
 impl From<PortalUserId> for Uuid {
-    fn from(id: PortalUserId) -> Self { id.0 }
+    fn from(id: PortalUserId) -> Self {
+        id.0
+    }
 }
 
 impl AsRef<Uuid> for PortalUserId {
-    fn as_ref(&self) -> &Uuid { &self.0 }
+    fn as_ref(&self) -> &Uuid {
+        &self.0
+    }
 }
 
 impl std::ops::Deref for PortalUserId {
     type Target = Uuid;
-    fn deref(&self) -> &Self::Target { &self.0 }
+    fn deref(&self) -> &Self::Target {
+        &self.0
+    }
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, FromRow)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct PortalUser {
     pub id: Uuid,
     pub email: String,
@@ -68,17 +84,18 @@ pub struct PortalUser {
     pub archived_at: Option<DateTime<Utc>>,
     pub last_login_at: Option<DateTime<Utc>>,
     #[serde(default)]
-    #[sqlx(json)]
     pub metadata: AuditMetadata,
 }
 
 impl PortalUser {
-    /// Create a builder for PortalUser
+    /// Create a builder for `PortalUser`
+    #[must_use]
     pub fn builder() -> PortalUserBuilder {
         <PortalUserBuilder as Default>::default()
     }
 
-    /// Create a new PortalUser with required fields
+    /// Create a new `PortalUser` with required fields
+    #[must_use]
     pub fn new(email: String, status: PortalUserStatus) -> Self {
         Self {
             id: Uuid::new_v4(),
@@ -104,150 +121,175 @@ impl PortalUser {
     }
 
     /// Get the entity's unique identifier
+    #[must_use]
     pub fn id(&self) -> &Uuid {
         &self.id
     }
 
     /// Get a strongly-typed ID for this entity
+    #[must_use]
     pub fn typed_id(&self) -> PortalUserId {
         PortalUserId(self.id)
     }
 
     /// Get when this entity was created
+    #[must_use]
     pub fn created_at(&self) -> Option<&DateTime<Utc>> {
         self.metadata.created_at.as_ref()
     }
 
     /// Get when this entity was last updated
+    #[must_use]
     pub fn updated_at(&self) -> Option<&DateTime<Utc>> {
         self.metadata.updated_at.as_ref()
     }
 
     /// Check if this entity is soft deleted
+    #[must_use]
     pub fn is_deleted(&self) -> bool {
         self.metadata.deleted_at.is_some()
     }
 
     /// Check if this entity is active (not deleted)
+    #[must_use]
     pub fn is_active(&self) -> bool {
         self.metadata.deleted_at.is_none()
     }
 
     /// Get when this entity was deleted
+    #[must_use]
     pub fn deleted_at(&self) -> Option<&DateTime<Utc>> {
         self.metadata.deleted_at.as_ref()
     }
 
     /// Get who created this entity
+    #[must_use]
     pub fn created_by(&self) -> Option<&Uuid> {
         self.metadata.created_by.as_ref()
     }
 
     /// Get who last updated this entity
+    #[must_use]
     pub fn updated_by(&self) -> Option<&Uuid> {
         self.metadata.updated_by.as_ref()
     }
 
     /// Get who deleted this entity
+    #[must_use]
     pub fn deleted_by(&self) -> Option<&Uuid> {
         self.metadata.deleted_by.as_ref()
     }
 
     /// Get the current status
+    #[must_use]
     pub fn status(&self) -> &PortalUserStatus {
         &self.status
     }
-
 
     // ==========================================================
     // Fluent Setters (with_* for optional fields)
     // ==========================================================
 
-    /// Set the display_name field (chainable)
+    /// Set the `display_name` field (chainable)
+    #[must_use]
     pub fn with_display_name(mut self, value: String) -> Self {
         self.display_name = Some(value);
         self
     }
 
-    /// Set the phone field (chainable)
+    /// Set the `phone` field (chainable)
+    #[must_use]
     pub fn with_phone(mut self, value: String) -> Self {
         self.phone = Some(value);
         self
     }
 
-    /// Set the street field (chainable)
+    /// Set the `street` field (chainable)
+    #[must_use]
     pub fn with_street(mut self, value: String) -> Self {
         self.street = Some(value);
         self
     }
 
-    /// Set the street2 field (chainable)
+    /// Set the `street2` field (chainable)
+    #[must_use]
     pub fn with_street2(mut self, value: String) -> Self {
         self.street2 = Some(value);
         self
     }
 
-    /// Set the city field (chainable)
+    /// Set the `city` field (chainable)
+    #[must_use]
     pub fn with_city(mut self, value: String) -> Self {
         self.city = Some(value);
         self
     }
 
-    /// Set the state_id field (chainable)
+    /// Set the `state_id` field (chainable)
+    #[must_use]
     pub fn with_state_id(mut self, value: String) -> Self {
         self.state_id = Some(value);
         self
     }
 
-    /// Set the country_id field (chainable)
+    /// Set the `country_id` field (chainable)
+    #[must_use]
     pub fn with_country_id(mut self, value: String) -> Self {
         self.country_id = Some(value);
         self
     }
 
-    /// Set the zip field (chainable)
+    /// Set the `zip` field (chainable)
+    #[must_use]
     pub fn with_zip(mut self, value: String) -> Self {
         self.zip = Some(value);
         self
     }
 
-    /// Set the vat field (chainable)
+    /// Set the `vat` field (chainable)
+    #[must_use]
     pub fn with_vat(mut self, value: String) -> Self {
         self.vat = Some(value);
         self
     }
 
-    /// Set the company_name field (chainable)
+    /// Set the `company_name` field (chainable)
+    #[must_use]
     pub fn with_company_name(mut self, value: String) -> Self {
         self.company_name = Some(value);
         self
     }
 
-    /// Set the sapiens_user_id field (chainable)
+    /// Set the `sapiens_user_id` field (chainable)
+    #[must_use]
     pub fn with_sapiens_user_id(mut self, value: Uuid) -> Self {
         self.sapiens_user_id = Some(value);
         self
     }
 
-    /// Set the revoked_at field (chainable)
+    /// Set the `revoked_at` field (chainable)
+    #[must_use]
     pub fn with_revoked_at(mut self, value: DateTime<Utc>) -> Self {
         self.revoked_at = Some(value);
         self
     }
 
-    /// Set the revocation_reason field (chainable)
+    /// Set the `revocation_reason` field (chainable)
+    #[must_use]
     pub fn with_revocation_reason(mut self, value: String) -> Self {
         self.revocation_reason = Some(value);
         self
     }
 
-    /// Set the archived_at field (chainable)
+    /// Set the `archived_at` field (chainable)
+    #[must_use]
     pub fn with_archived_at(mut self, value: DateTime<Utc>) -> Self {
         self.archived_at = Some(value);
         self
     }
 
-    /// Set the last_login_at field (chainable)
+    /// Set the `last_login_at` field (chainable)
+    #[must_use]
     pub fn with_last_login_at(mut self, value: DateTime<Utc>) -> Self {
         self.last_login_at = Some(value);
         self
@@ -262,61 +304,94 @@ impl PortalUser {
         for (key, value) in fields {
             match key.as_str() {
                 "email" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.email = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.email = v;
+                    }
                 }
                 "display_name" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.display_name = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.display_name = v;
+                    }
                 }
                 "status" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.status = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.status = v;
+                    }
                 }
                 "phone" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.phone = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.phone = v;
+                    }
                 }
                 "street" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.street = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.street = v;
+                    }
                 }
                 "street2" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.street2 = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.street2 = v;
+                    }
                 }
                 "city" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.city = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.city = v;
+                    }
                 }
                 "state_id" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.state_id = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.state_id = v;
+                    }
                 }
                 "country_id" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.country_id = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.country_id = v;
+                    }
                 }
                 "zip" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.zip = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.zip = v;
+                    }
                 }
                 "vat" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.vat = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.vat = v;
+                    }
                 }
                 "company_name" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.company_name = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.company_name = v;
+                    }
                 }
                 "sapiens_user_id" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.sapiens_user_id = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.sapiens_user_id = v;
+                    }
                 }
                 "revoked_at" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.revoked_at = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.revoked_at = v;
+                    }
                 }
                 "revocation_reason" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.revocation_reason = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.revocation_reason = v;
+                    }
                 }
                 "archived_at" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.archived_at = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.archived_at = v;
+                    }
                 }
                 "last_login_at" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.last_login_at = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.last_login_at = v;
+                    }
                 }
                 _ => {} // ignore unknown fields
             }
         }
     }
-
 }
 
 impl super::Entity for PortalUser {
@@ -339,8 +414,8 @@ impl backbone_core::PersistentEntity for PortalUser {
         self.id.to_string()
     }
     fn set_entity_id(&mut self, id: String) {
-        if let Ok(uuid) = uuid::Uuid::parse_str(&id) {
-            self.id = uuid;
+        if let Ok(key) = uuid::Uuid::parse_str(&id) {
+            self.id = key;
         }
     }
     fn created_at(&self) -> Option<chrono::DateTime<chrono::Utc>> {
@@ -379,10 +454,10 @@ impl backbone_orm::EntityRepoMeta for PortalUser {
     }
 }
 
-/// Builder for PortalUser entity
+/// Builder for the `PortalUser` entity
 ///
-/// Provides a fluent API for constructing PortalUser instances.
-/// System fields (id, metadata, timestamps) are auto-initialized.
+/// Provides a fluent API for constructing `PortalUser` instances.
+/// System fields (`id`, `metadata`, timestamps) are auto-initialized.
 #[derive(Debug, Clone, Default)]
 pub struct PortalUserBuilder {
     email: Option<String>,
@@ -405,111 +480,130 @@ pub struct PortalUserBuilder {
 }
 
 impl PortalUserBuilder {
-    /// Set the email field (required)
+    /// Set the `email` field (required)
+    #[must_use]
     pub fn email(mut self, value: String) -> Self {
         self.email = Some(value);
         self
     }
 
-    /// Set the display_name field (optional)
+    /// Set the `display_name` field (optional)
+    #[must_use]
     pub fn display_name(mut self, value: String) -> Self {
         self.display_name = Some(value);
         self
     }
 
-    /// Set the status field (default: `PortalUserStatus::default()`)
+    /// Set the `status` field (default: `PortalUserStatus::default()`)
+    #[must_use]
     pub fn status(mut self, value: PortalUserStatus) -> Self {
         self.status = Some(value);
         self
     }
 
-    /// Set the phone field (optional)
+    /// Set the `phone` field (optional)
+    #[must_use]
     pub fn phone(mut self, value: String) -> Self {
         self.phone = Some(value);
         self
     }
 
-    /// Set the street field (optional)
+    /// Set the `street` field (optional)
+    #[must_use]
     pub fn street(mut self, value: String) -> Self {
         self.street = Some(value);
         self
     }
 
-    /// Set the street2 field (optional)
+    /// Set the `street2` field (optional)
+    #[must_use]
     pub fn street2(mut self, value: String) -> Self {
         self.street2 = Some(value);
         self
     }
 
-    /// Set the city field (optional)
+    /// Set the `city` field (optional)
+    #[must_use]
     pub fn city(mut self, value: String) -> Self {
         self.city = Some(value);
         self
     }
 
-    /// Set the state_id field (optional)
+    /// Set the `state_id` field (optional)
+    #[must_use]
     pub fn state_id(mut self, value: String) -> Self {
         self.state_id = Some(value);
         self
     }
 
-    /// Set the country_id field (optional)
+    /// Set the `country_id` field (optional)
+    #[must_use]
     pub fn country_id(mut self, value: String) -> Self {
         self.country_id = Some(value);
         self
     }
 
-    /// Set the zip field (optional)
+    /// Set the `zip` field (optional)
+    #[must_use]
     pub fn zip(mut self, value: String) -> Self {
         self.zip = Some(value);
         self
     }
 
-    /// Set the vat field (optional)
+    /// Set the `vat` field (optional)
+    #[must_use]
     pub fn vat(mut self, value: String) -> Self {
         self.vat = Some(value);
         self
     }
 
-    /// Set the company_name field (optional)
+    /// Set the `company_name` field (optional)
+    #[must_use]
     pub fn company_name(mut self, value: String) -> Self {
         self.company_name = Some(value);
         self
     }
 
-    /// Set the sapiens_user_id field (optional)
+    /// Set the `sapiens_user_id` field (optional)
+    #[must_use]
     pub fn sapiens_user_id(mut self, value: Uuid) -> Self {
         self.sapiens_user_id = Some(value);
         self
     }
 
-    /// Set the revoked_at field (optional)
+    /// Set the `revoked_at` field (optional)
+    #[must_use]
     pub fn revoked_at(mut self, value: DateTime<Utc>) -> Self {
         self.revoked_at = Some(value);
         self
     }
 
-    /// Set the revocation_reason field (optional)
+    /// Set the `revocation_reason` field (optional)
+    #[must_use]
     pub fn revocation_reason(mut self, value: String) -> Self {
         self.revocation_reason = Some(value);
         self
     }
 
-    /// Set the archived_at field (optional)
+    /// Set the `archived_at` field (optional)
+    #[must_use]
     pub fn archived_at(mut self, value: DateTime<Utc>) -> Self {
         self.archived_at = Some(value);
         self
     }
 
-    /// Set the last_login_at field (optional)
+    /// Set the `last_login_at` field (optional)
+    #[must_use]
     pub fn last_login_at(mut self, value: DateTime<Utc>) -> Self {
         self.last_login_at = Some(value);
         self
     }
 
-    /// Build the PortalUser entity
+    /// Build the `PortalUser` entity
     ///
-    /// Returns Err if any required field without a default is missing.
+    /// # Errors
+    ///
+    /// Returns `Err` if any required field without a default is missing.
     pub fn build(self) -> Result<PortalUser, String> {
         let email = self.email.ok_or_else(|| "email is required".to_string())?;
 

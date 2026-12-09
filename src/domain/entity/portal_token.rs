@@ -1,20 +1,28 @@
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
-use sqlx::FromRow;
 use uuid::Uuid;
 
-use super::PortalTokenStatus;
 use super::AuditMetadata;
+use super::PortalTokenStatus;
 
-/// Strongly-typed ID for PortalToken
+/// Strongly-typed ID for `PortalToken`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(transparent)]
 pub struct PortalTokenId(pub Uuid);
 
 impl PortalTokenId {
-    pub fn new(id: Uuid) -> Self { Self(id) }
-    pub fn generate() -> Self { Self(Uuid::new_v4()) }
-    pub fn into_inner(self) -> Uuid { self.0 }
+    #[must_use]
+    pub fn new(id: Uuid) -> Self {
+        Self(id)
+    }
+    #[must_use]
+    pub fn generate() -> Self {
+        Self(Uuid::new_v4())
+    }
+    #[must_use]
+    pub fn into_inner(self) -> Uuid {
+        self.0
+    }
 }
 
 impl std::fmt::Display for PortalTokenId {
@@ -31,23 +39,31 @@ impl std::str::FromStr for PortalTokenId {
 }
 
 impl From<Uuid> for PortalTokenId {
-    fn from(id: Uuid) -> Self { Self(id) }
+    fn from(id: Uuid) -> Self {
+        Self(id)
+    }
 }
 
 impl From<PortalTokenId> for Uuid {
-    fn from(id: PortalTokenId) -> Self { id.0 }
+    fn from(id: PortalTokenId) -> Self {
+        id.0
+    }
 }
 
 impl AsRef<Uuid> for PortalTokenId {
-    fn as_ref(&self) -> &Uuid { &self.0 }
+    fn as_ref(&self) -> &Uuid {
+        &self.0
+    }
 }
 
 impl std::ops::Deref for PortalTokenId {
     type Target = Uuid;
-    fn deref(&self) -> &Self::Target { &self.0 }
+    fn deref(&self) -> &Self::Target {
+        &self.0
+    }
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, FromRow)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct PortalToken {
     pub id: Uuid,
     pub user_id: Uuid,
@@ -60,18 +76,24 @@ pub struct PortalToken {
     pub revocation_reason: Option<String>,
     pub last_used_at: Option<DateTime<Utc>>,
     #[serde(default)]
-    #[sqlx(json)]
     pub metadata: AuditMetadata,
 }
 
 impl PortalToken {
-    /// Create a builder for PortalToken
+    /// Create a builder for `PortalToken`
+    #[must_use]
     pub fn builder() -> PortalTokenBuilder {
         <PortalTokenBuilder as Default>::default()
     }
 
-    /// Create a new PortalToken with required fields
-    pub fn new(user_id: Uuid, token_nonce: String, token_expires_at: DateTime<Utc>, status: PortalTokenStatus) -> Self {
+    /// Create a new `PortalToken` with required fields
+    #[must_use]
+    pub fn new(
+        user_id: Uuid,
+        token_nonce: String,
+        token_expires_at: DateTime<Utc>,
+        status: PortalTokenStatus,
+    ) -> Self {
         Self {
             id: Uuid::new_v4(),
             user_id,
@@ -88,90 +110,105 @@ impl PortalToken {
     }
 
     /// Get the entity's unique identifier
+    #[must_use]
     pub fn id(&self) -> &Uuid {
         &self.id
     }
 
     /// Get a strongly-typed ID for this entity
+    #[must_use]
     pub fn typed_id(&self) -> PortalTokenId {
         PortalTokenId(self.id)
     }
 
     /// Get when this entity was created
+    #[must_use]
     pub fn created_at(&self) -> Option<&DateTime<Utc>> {
         self.metadata.created_at.as_ref()
     }
 
     /// Get when this entity was last updated
+    #[must_use]
     pub fn updated_at(&self) -> Option<&DateTime<Utc>> {
         self.metadata.updated_at.as_ref()
     }
 
     /// Check if this entity is soft deleted
+    #[must_use]
     pub fn is_deleted(&self) -> bool {
         self.metadata.deleted_at.is_some()
     }
 
     /// Check if this entity is active (not deleted)
+    #[must_use]
     pub fn is_active(&self) -> bool {
         self.metadata.deleted_at.is_none()
     }
 
     /// Get when this entity was deleted
+    #[must_use]
     pub fn deleted_at(&self) -> Option<&DateTime<Utc>> {
         self.metadata.deleted_at.as_ref()
     }
 
     /// Get who created this entity
+    #[must_use]
     pub fn created_by(&self) -> Option<&Uuid> {
         self.metadata.created_by.as_ref()
     }
 
     /// Get who last updated this entity
+    #[must_use]
     pub fn updated_by(&self) -> Option<&Uuid> {
         self.metadata.updated_by.as_ref()
     }
 
     /// Get who deleted this entity
+    #[must_use]
     pub fn deleted_by(&self) -> Option<&Uuid> {
         self.metadata.deleted_by.as_ref()
     }
 
     /// Get the current status
+    #[must_use]
     pub fn status(&self) -> &PortalTokenStatus {
         &self.status
     }
-
 
     // ==========================================================
     // Fluent Setters (with_* for optional fields)
     // ==========================================================
 
-    /// Set the rotated_at field (chainable)
+    /// Set the `rotated_at` field (chainable)
+    #[must_use]
     pub fn with_rotated_at(mut self, value: DateTime<Utc>) -> Self {
         self.rotated_at = Some(value);
         self
     }
 
-    /// Set the rotated_to field (chainable)
+    /// Set the `rotated_to` field (chainable)
+    #[must_use]
     pub fn with_rotated_to(mut self, value: Uuid) -> Self {
         self.rotated_to = Some(value);
         self
     }
 
-    /// Set the revoked_at field (chainable)
+    /// Set the `revoked_at` field (chainable)
+    #[must_use]
     pub fn with_revoked_at(mut self, value: DateTime<Utc>) -> Self {
         self.revoked_at = Some(value);
         self
     }
 
-    /// Set the revocation_reason field (chainable)
+    /// Set the `revocation_reason` field (chainable)
+    #[must_use]
     pub fn with_revocation_reason(mut self, value: String) -> Self {
         self.revocation_reason = Some(value);
         self
     }
 
-    /// Set the last_used_at field (chainable)
+    /// Set the `last_used_at` field (chainable)
+    #[must_use]
     pub fn with_last_used_at(mut self, value: DateTime<Utc>) -> Self {
         self.last_used_at = Some(value);
         self
@@ -186,37 +223,54 @@ impl PortalToken {
         for (key, value) in fields {
             match key.as_str() {
                 "user_id" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.user_id = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.user_id = v;
+                    }
                 }
                 "token_nonce" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.token_nonce = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.token_nonce = v;
+                    }
                 }
                 "token_expires_at" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.token_expires_at = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.token_expires_at = v;
+                    }
                 }
                 "status" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.status = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.status = v;
+                    }
                 }
                 "rotated_at" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.rotated_at = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.rotated_at = v;
+                    }
                 }
                 "rotated_to" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.rotated_to = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.rotated_to = v;
+                    }
                 }
                 "revoked_at" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.revoked_at = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.revoked_at = v;
+                    }
                 }
                 "revocation_reason" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.revocation_reason = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.revocation_reason = v;
+                    }
                 }
                 "last_used_at" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.last_used_at = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.last_used_at = v;
+                    }
                 }
                 _ => {} // ignore unknown fields
             }
         }
     }
-
 }
 
 impl super::Entity for PortalToken {
@@ -236,17 +290,19 @@ impl backbone_core::PersistentEntity for PortalToken {
         &["token_nonce", "status"]
     }
     fn references() -> &'static [backbone_core::Reference] {
-        const REFERENCES: &[backbone_core::Reference] = &[
-            backbone_core::Reference::new("user_id", "portal.portal_users", "id"),
-        ];
+        const REFERENCES: &[backbone_core::Reference] = &[backbone_core::Reference::new(
+            "user_id",
+            "portal.portal_users",
+            "id",
+        )];
         REFERENCES
     }
     fn entity_id(&self) -> String {
         self.id.to_string()
     }
     fn set_entity_id(&mut self, id: String) {
-        if let Ok(uuid) = uuid::Uuid::parse_str(&id) {
-            self.id = uuid;
+        if let Ok(key) = uuid::Uuid::parse_str(&id) {
+            self.id = key;
         }
     }
     fn created_at(&self) -> Option<chrono::DateTime<chrono::Utc>> {
@@ -292,10 +348,10 @@ impl backbone_orm::EntityRepoMeta for PortalToken {
     }
 }
 
-/// Builder for PortalToken entity
+/// Builder for the `PortalToken` entity
 ///
-/// Provides a fluent API for constructing PortalToken instances.
-/// System fields (id, metadata, timestamps) are auto-initialized.
+/// Provides a fluent API for constructing `PortalToken` instances.
+/// System fields (`id`, `metadata`, timestamps) are auto-initialized.
 #[derive(Debug, Clone, Default)]
 pub struct PortalTokenBuilder {
     user_id: Option<Uuid>,
@@ -310,67 +366,84 @@ pub struct PortalTokenBuilder {
 }
 
 impl PortalTokenBuilder {
-    /// Set the user_id field (required)
+    /// Set the `user_id` field (required)
+    #[must_use]
     pub fn user_id(mut self, value: Uuid) -> Self {
         self.user_id = Some(value);
         self
     }
 
-    /// Set the token_nonce field (required)
+    /// Set the `token_nonce` field (required)
+    #[must_use]
     pub fn token_nonce(mut self, value: String) -> Self {
         self.token_nonce = Some(value);
         self
     }
 
-    /// Set the token_expires_at field (required)
+    /// Set the `token_expires_at` field (required)
+    #[must_use]
     pub fn token_expires_at(mut self, value: DateTime<Utc>) -> Self {
         self.token_expires_at = Some(value);
         self
     }
 
-    /// Set the status field (default: `PortalTokenStatus::default()`)
+    /// Set the `status` field (default: `PortalTokenStatus::default()`)
+    #[must_use]
     pub fn status(mut self, value: PortalTokenStatus) -> Self {
         self.status = Some(value);
         self
     }
 
-    /// Set the rotated_at field (optional)
+    /// Set the `rotated_at` field (optional)
+    #[must_use]
     pub fn rotated_at(mut self, value: DateTime<Utc>) -> Self {
         self.rotated_at = Some(value);
         self
     }
 
-    /// Set the rotated_to field (optional)
+    /// Set the `rotated_to` field (optional)
+    #[must_use]
     pub fn rotated_to(mut self, value: Uuid) -> Self {
         self.rotated_to = Some(value);
         self
     }
 
-    /// Set the revoked_at field (optional)
+    /// Set the `revoked_at` field (optional)
+    #[must_use]
     pub fn revoked_at(mut self, value: DateTime<Utc>) -> Self {
         self.revoked_at = Some(value);
         self
     }
 
-    /// Set the revocation_reason field (optional)
+    /// Set the `revocation_reason` field (optional)
+    #[must_use]
     pub fn revocation_reason(mut self, value: String) -> Self {
         self.revocation_reason = Some(value);
         self
     }
 
-    /// Set the last_used_at field (optional)
+    /// Set the `last_used_at` field (optional)
+    #[must_use]
     pub fn last_used_at(mut self, value: DateTime<Utc>) -> Self {
         self.last_used_at = Some(value);
         self
     }
 
-    /// Build the PortalToken entity
+    /// Build the `PortalToken` entity
     ///
-    /// Returns Err if any required field without a default is missing.
+    /// # Errors
+    ///
+    /// Returns `Err` if any required field without a default is missing.
     pub fn build(self) -> Result<PortalToken, String> {
-        let user_id = self.user_id.ok_or_else(|| "user_id is required".to_string())?;
-        let token_nonce = self.token_nonce.ok_or_else(|| "token_nonce is required".to_string())?;
-        let token_expires_at = self.token_expires_at.ok_or_else(|| "token_expires_at is required".to_string())?;
+        let user_id = self
+            .user_id
+            .ok_or_else(|| "user_id is required".to_string())?;
+        let token_nonce = self
+            .token_nonce
+            .ok_or_else(|| "token_nonce is required".to_string())?;
+        let token_expires_at = self
+            .token_expires_at
+            .ok_or_else(|| "token_expires_at is required".to_string())?;
 
         Ok(PortalToken {
             id: Uuid::new_v4(),
