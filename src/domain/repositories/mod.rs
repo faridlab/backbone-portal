@@ -5,7 +5,6 @@
 //! DDD Repository traits - define persistence contracts for aggregates.
 //! Implementations should be in the infrastructure layer.
 
-
 pub mod portal_invite_repository;
 pub mod portal_signup_policy_repository;
 pub mod portal_token_repository;
@@ -13,26 +12,17 @@ pub mod portal_user_repository;
 
 // Re-exports
 pub use portal_invite_repository::{
+    PortalInviteFilter, PortalInvitePaginatedResult, PortalInvitePaginationParams,
     PortalInviteRepository,
-    PortalInvitePaginationParams,
-    PortalInvitePaginatedResult,
-    PortalInviteFilter,
 };
 pub use portal_signup_policy_repository::{
-    PortalSignupPolicyRepository,
-    PortalSignupPolicyPaginationParams,
-    PortalSignupPolicyPaginatedResult,
-    PortalSignupPolicyFilter,
+    PortalSignupPolicyFilter, PortalSignupPolicyPaginatedResult,
+    PortalSignupPolicyPaginationParams, PortalSignupPolicyRepository,
 };
 pub use portal_token_repository::{
+    PortalTokenFilter, PortalTokenPaginatedResult, PortalTokenPaginationParams,
     PortalTokenRepository,
-    PortalTokenPaginationParams,
-    PortalTokenPaginatedResult,
-    PortalTokenFilter,
 };
 pub use portal_user_repository::{
-    PortalUserRepository,
-    PortalUserPaginationParams,
-    PortalUserPaginatedResult,
-    PortalUserFilter,
+    PortalUserFilter, PortalUserPaginatedResult, PortalUserPaginationParams, PortalUserRepository,
 };
