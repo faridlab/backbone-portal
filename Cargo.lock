@@ -226,9 +226,9 @@ dependencies = [
 
 [[package]]
 name = "backbone-auditlog"
-version = "0.7.0"
+version = "0.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a59f17be65f86f8ce0acfc66ff34bf40113de5e45c96587db662efcac0359a4d"
+checksum = "a56fb880d8b99cf3e6f015829e8063c1f0b8e9208d70ee041c2df8aaa83b98cd"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -392,7 +392,7 @@ dependencies = [
 
 [[package]]
 name = "backbone-portal"
-version = "0.13.0"
+version = "0.13.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -451,9 +451,9 @@ dependencies = [
 
 [[package]]
 name = "backbone-sapiens"
-version = "0.19.0"
+version = "0.20.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2a24d72e801ac448c2db502e1e511ce8831e85ed7a1bbc67621805bc531baa96"
+checksum = "4257aa4b30a9d76aa82859d401c2dae370e5af95c712f8db97e1291557c6badc"
 dependencies = [
  "aes-gcm",
  "anyhow",
