@@ -392,7 +392,7 @@ dependencies = [
 
 [[package]]
 name = "backbone-portal"
-version = "0.15.0"
+version = "0.16.0"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -451,9 +451,9 @@ dependencies = [
 
 [[package]]
 name = "backbone-sapiens"
-version = "0.22.0"
+version = "0.23.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0fa2d81831d9f3477fc47172750cb77108c3c84e732bfa838499aae8476df536"
+checksum = "6c1c3739daff8a0a7441ae933b6e2692177478a7060865cd07fb78d7c6a236d7"
 dependencies = [
  "aes-gcm",
  "anyhow",
