@@ -320,9 +320,9 @@ dependencies = [
 
 [[package]]
 name = "backbone-email"
-version = "3.22.0"
+version = "3.25.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "06f32acbeedf44408e2182814e2ee16d4bc97990fac830eb8512c15535c5c44c"
+checksum = "71d04e15ee61d3669bb813da69b684acb462b45a1c03a8efe15f55d38f3eb11c"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -392,7 +392,7 @@ dependencies = [
 
 [[package]]
 name = "backbone-portal"
-version = "0.16.0"
+version = "0.17.0"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -451,9 +451,9 @@ dependencies = [
 
 [[package]]
 name = "backbone-sapiens"
-version = "0.23.0"
+version = "0.24.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6c1c3739daff8a0a7441ae933b6e2692177478a7060865cd07fb78d7c6a236d7"
+checksum = "d6d63592edf75097a47702704153e32d3bddeda07d7ce362694e6513e3ca4a82"
 dependencies = [
  "aes-gcm",
  "anyhow",
@@ -1729,7 +1729,6 @@ dependencies = [
  "quoted_printable",
  "socket2 0.6.5",
  "tokio",
- "tracing",
  "url",
 ]
 
